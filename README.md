@@ -1,4 +1,4 @@
-# Learning the Decoder When to Stop
+# Guiding Decoder Length Awareness through Token-Length Conditioning for Long-Sequence Low-Resource Indic Neural Machine Translation
 
 Length-aware Sanskrit machine translation: a **Target-Length Conditioning
 (TLC)** mechanism that tells the decoder, via a length-bucket signal, roughly
