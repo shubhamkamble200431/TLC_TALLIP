@@ -76,6 +76,8 @@ data/
 ├── v2/                       main Sanskrit-Hindi corpus (train/val/test .sa+.hi)
 ├── news_test/                out-of-domain eval set: shared .sa source, .hi/.gu/.mr references,
 │                              test_manifest.tsv (per-sentence bucket B1-B5)
+├── augmented_data/            news-domain augmentation pairs (news.san_Deva/news.hin_Deva) +
+│   └── split/                  their train/val/test split (data/v2 = data/v1 + this split)
 └── indic_data/
     ├── san-guj/               Sanskrit-Gujarati train/val/test + split_manifest.json
     └── san-mar/               Sanskrit-Marathi train/val/test + split_manifest.json
@@ -174,7 +176,13 @@ scripts/
 ├── orchestrate_mbart_chain.py                         stateful cron-driven pipeline sequencer
 ├── track_runs.py                                      live run-status tracker spreadsheet
 ├── validate_experiments.py                            repo-wide invariant checks
-└── prune_checkpoints.py                                disk-space cleanup (keeps checkpoint-best/)
+├── prune_checkpoints.py                                disk-space cleanup (keeps checkpoint-best/)
+├── check_overlap.py                                    pair/near-duplicate/leakage audit: v1 and v2
+│                                                         splits, augmented_data, and news_test vs train
+├── table2_counts.py                                    split x source x bucket counts table;
+│                                                         verifies V2 == V1 + augmented_data
+└── dataset_stats.py                                     per-split/side length statistics (words,
+                                                           chars, vocab) for every dataset above
 
 tests/
 ├── conftest.py                       pytest sys.path bootstrap
